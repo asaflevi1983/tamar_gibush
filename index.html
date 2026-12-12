@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="מפגש הגלידה של מיכאל, תמר והלל">
+<title>נפגשים לגלידה</title>
+<style>
+  :root {
+    color-scheme: light;
+    font-family: Arial, "Segoe UI", sans-serif;
+    color: #35244a;
+    background: #fff3e5;
+    --ink: #35244a;
+    --purple: #6638a0;
+    --paper: #fffdfa;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #49317e; outline-offset: 4px; }
+  .deck {
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    background:
+      radial-gradient(ellipse at 8% 0%, #fff0c7, transparent 54%),
+      radial-gradient(ellipse at 100% 100%, #e5dcff, transparent 65%),
+      linear-gradient(132deg, #fff5e9, #fae1ec 66%, #faf0fb);
+
+  }
+  .deck:fullscreen { overflow: auto; }
+  .deck[data-slide="2"], .deck[data-slide="3"] {
+    background:
+      radial-gradient(ellipse at 6% 0%, #fff0cf, transparent 55%),
+      radial-gradient(ellipse at 100% 100%, #cfe9de, transparent 69%),
+      linear-gradient(132deg, #fff2e4, #edf4e8);
+  }
+  .deck[data-slide="4"], .deck[data-slide="5"], .deck[data-slide="6"] {
+    background: radial-gradient(ellipse at 90% 0%, #62437b, transparent 67%), #342446;
+    color: #fff9f2;
+  }
+  main {
+    width: min(1250px, 100%);
+    margin: auto;
+    padding: clamp(42px, 6vh, 74px) clamp(22px, 5vw, 72px) 18px;
+    touch-action: pan-y;
+  }
+  .slide { animation: appear 240ms ease-out both; }
+  @keyframes appear { from { opacity: .35; transform: translateY(5px); } }
+  h1, h2, p, figure { margin: 0; }
+  .split {
+    display: grid;
+    grid-template-columns: 1.16fr 1fr;
+    align-items: center;
+    gap: clamp(28px, 6vw, 88px);
+  }
+  .hero-frame {
+    background: var(--paper);
+    border-radius: 19px;
+    padding: clamp(6px, 1vw, 12px);
+    box-shadow: 0 20px 46px #3d24432b;
+    transform: rotate(1.7deg);
+  }
+  .hero-frame img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 11px;
+  }
+  .cover-frame { width: min(100%, 430px, 55svh); justify-self: center; }
+  .cover-frame img { aspect-ratio: 3 / 4; object-fit: contain; }
+  .split-copy { text-align: center; }
+  .cover-title {
+    font-size: clamp(64px, 7.65vw, 124px);
+    line-height: .96;
+    font-weight: 700;
+    letter-spacing: -.035em;
+  }
+  .cover-title span { display: block; }
+  .cover-title span:last-child {
+    color: #922866;
+    background: linear-gradient(100deg, #6935b0 13%, #ab2a75 53%, #a43d54 91%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .people { margin-top: clamp(18px, 4vh, 34px); font-size: clamp(23px, 3.3vw, 42px); font-weight: 700; }
+  .heading {
+    font-size: clamp(38px, 5.3vw, 72px);
+    font-weight: 700;
+    line-height: 1.03;
+    text-align: center;
+    margin-bottom: clamp(18px, 3.6vh, 34px);
+  }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(9px, 2.2vw, 27px);
+    margin-inline: auto;
+  }
+  .gallery { max-width: min(960px, 124vh); align-items: center; }
+  .gallery figure {
+    padding: clamp(4px, .72vw, 9px);
+    background: var(--paper);
+    border-radius: 13px;
+    box-shadow: 0 11px 30px #35244a24;
+  }
+  .gallery figure:first-child { transform: rotate(1.3deg); }
+  .gallery figure:last-child { transform: rotate(-1.3deg); }
+  .gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 7px;
+    object-fit: cover;
+    object-position: center 42%;
+  }
+  .closing-title { font-size: clamp(42px, 6vw, 76px); font-weight: 700; line-height: 1.04; }
+  .closing-note { margin-top: 21px; font-size: clamp(21px, 3vw, 33px); font-weight: bold; color: #87365f; }
+  .video-slide { text-align: center; }
+  .video-slide .heading { margin-bottom: clamp(13px, 2.7vh, 28px); }
+  .video-slide video {
+    display: block;
+    width: auto;
+    aspect-ratio: 9 / 16;
+    height: min(60svh, 570px);
+    max-width: min(100%, 410px);
+    object-fit: contain;
+    margin-inline: auto;
+    border: 3px solid #fff9f2b0;
+    border-radius: 15px;
+    background: #21182d;
+    box-shadow: 0 12px 28px #21182d77;
+  }
+  .video-slide video:focus-visible { outline: 3px solid #fff0b3; outline-offset: 4px; }
+  .controls {
+    justify-self: center;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 10px 16px max(17px, env(safe-area-inset-bottom));
+    padding: 7px 9px;
+    color: var(--ink);
+    background: #fffdf7ee;
+    border: 1px solid #fff;
+    border-radius: 999px;
+    box-shadow: 0 9px 31px #3d244326;
+  }
+  .arrow, .fullscreen {
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    border: 0;
+    border-radius: 50%;
+    font-size: 25px;
+    line-height: 1;
+  }
+  .arrow { background: var(--purple); color: #fff; }
+  .arrow:hover:not(:disabled) { background: #512777; }
+  .arrow:disabled { background: #e9def4; color: #6f587e; cursor: default; }
+  .dots { display: flex; align-items: center; }
+  .dot {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 43px;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    border-radius: 20px;
+  }
+  .dot::after { content: ""; width: 10px; height: 10px; border-radius: 20px; background: #c8b3e2; }
+  .dot[aria-current="step"]::after { background: #ab3f78; width: 19px; }
+  .fullscreen {
+    position: absolute;
+    inset: 12px auto auto 13px;
+    background: #fffaf1eb;
+    color: var(--purple);
+    z-index: 1;
+  }
+  .status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (max-width: 620px) {
+    main { padding: 52px 19px 12px; }
+    .split { grid-template-columns: 1fr; gap: clamp(21px, 4vh, 39px); }
+    .split-copy { order: -1; }
+    .cover-title { font-size: clamp(56px, 15vw, 79px); }
+    .people { margin-top: 14px; }
+    .hero-frame { width: min(94%, 430px); margin: auto; }
+    .heading { margin-bottom: 22px; }
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 430px; gap: 9px; }
+    .gallery figure:first-child { grid-column: 1 / -1; transform: rotate(.8deg); }
+    .gallery figure:first-child img { aspect-ratio: 4 / 3; max-height: 30svh; object-position: center 40%; }
+    .gallery figure:not(:first-child) img { aspect-ratio: 4 / 3; max-height: 22svh; }
+    .cover-frame { width: min(87%, 325px, 42svh); }
+    .video-slide video { height: min(61svh, 570px); }
+    .closing-note { margin-top: 12px; }
+  }
+  @media (max-height: 520px) and (min-width: 621px) {
+    main { padding-top: 24px; }
+    .cover-title { font-size: clamp(54px, 15vh, 78px); }
+    .hero-frame { width: min(100%, 52vh); margin: auto; }
+    .cover-frame { width: min(100%, 45vh); }
+    .heading { font-size: 42px; margin-bottom: 12px; }
+    .gallery { max-width: 99vh; }
+    .video-slide video { height: 55svh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck" data-slide="1">
+  <button class="fullscreen" id="fullscreen" type="button" aria-label="מסך מלא" title="מסך מלא (F)" hidden>⛶</button>
+  <main aria-label="מצגת מפגש הגלידה">
+    <section class="slide split" data-title="נפגשים לגלידה" aria-labelledby="title-1">
+      <figure class="hero-frame cover-frame"><img src="./assets/cover.jpg" alt="מיכאל, תמר והלל מול דלפק הגלידה, מבעד לחלון הגלידרייה"></figure>
+      <div class="split-copy">
+        <h1 class="cover-title" id="title-1"><span>נפגשים</span> <span>לגלידה</span></h1>
+        <p class="people">מיכאל, תמר והלל</p>
+      </div>
+    </section>
+    <section class="slide" data-title="מגיעים לגלידרייה" aria-labelledby="title-2" hidden>
+      <h2 class="heading" id="title-2">מגיעים לגלידרייה</h2>
+      <div class="gallery">
+        <figure><img src="./assets/photo-2.jpg" alt="שלושת החברים בכניסה לגלידרייה"></figure>
+        <figure><img src="./assets/photo-3.jpg" alt="תמר, הלל ומיכאל מדברים ליד הכניסה"></figure>
+        <figure><img src="./assets/photo-arrival.jpg" alt="מיכאל, תמר והלל נפגשים בפתח הגלידרייה"></figure>
+      </div>
+    </section>
+    <section class="slide" data-title="טועמים ובוחרים" aria-labelledby="title-3" hidden>
+      <h2 class="heading" id="title-3">טועמים ובוחרים</h2>
+      <div class="gallery">
+        <figure><img src="./assets/photo-14.jpg" alt="תמר, מיכאל והלל ליד ויטרינת הגלידה"></figure>
+        <figure><img src="./assets/photo-6.jpg" alt="מכינים גביע גלידה ליד הדלפק"></figure>
+        <figure><img src="./assets/photo-5.jpg" alt="תמר ליד דלפק הגלידה"></figure>
+      </div>
+    </section>
+    <section class="slide video-slide" data-title="טועמים בדלפק" aria-labelledby="title-4" hidden>
+      <h2 class="heading" id="title-4">טועמים בדלפק</h2>
+      <video controls playsinline preload="none" poster="./assets/poster-1.jpg" aria-labelledby="title-4">
+        <source src="./assets/clip-1.mp4" type="video/mp4">
+        <a href="./assets/clip-1.mp4">פתיחת הסרטון</a>
+      </video>
+    </section>
+    <section class="slide video-slide" data-title="עוד טעימה" aria-labelledby="title-5" hidden>
+      <h2 class="heading" id="title-5">עוד טעימה</h2>
+      <video controls playsinline preload="none" poster="./assets/poster-2.jpg" aria-labelledby="title-5">
+        <source src="./assets/clip-2.mp4" type="video/mp4">
+        <a href="./assets/clip-2.mp4">פתיחת הסרטון</a>
+      </video>
+    </section>
+    <section class="slide video-slide" data-title="גלידה מסביב לשולחן" aria-labelledby="title-6" hidden>
+      <h2 class="heading" id="title-6">גלידה מסביב לשולחן</h2>
+      <video controls playsinline preload="none" poster="./assets/poster-3.jpg" aria-labelledby="title-6">
+        <source src="./assets/clip-3.mp4" type="video/mp4">
+        <a href="./assets/clip-3.mp4">פתיחת הסרטון</a>
+      </video>
+    </section>
+    <section class="slide split" data-title="יושבים יחד בחוץ" aria-labelledby="title-7" hidden>
+      <figure class="hero-frame"><img src="./assets/photo-8.jpg" alt="מיכאל, הלל ותמר אוכלים גלידה מסביב לשולחן בחוץ"></figure>
+      <div class="split-copy">
+        <h2 class="closing-title" id="title-7">יושבים יחד בחוץ</h2>
+        <p class="closing-note">נתראה בגלידה הבאה!</p>
+      </div>
+    </section>
+  </main>
+  <nav class="controls" aria-label="ניווט בין השקפים">
+    <button class="arrow" id="previous" type="button" aria-label="השקף הקודם" title="השקף הקודם"><span dir="ltr" aria-hidden="true">→</span></button>
+    <div class="dots">
+      <button class="dot" type="button" data-go="1" aria-label="שקף 1, נפגשים לגלידה"></button>
+      <button class="dot" type="button" data-go="2" aria-label="שקף 2, מגיעים לגלידרייה"></button>
+      <button class="dot" type="button" data-go="3" aria-label="שקף 3, טועמים ובוחרים"></button>
+      <button class="dot" type="button" data-go="4" aria-label="שקף 4, טועמים בדלפק"></button>
+      <button class="dot" type="button" data-go="5" aria-label="שקף 5, עוד טעימה"></button>
+      <button class="dot" type="button" data-go="6" aria-label="שקף 6, גלידה מסביב לשולחן"></button>
+      <button class="dot" type="button" data-go="7" aria-label="שקף 7, יושבים יחד בחוץ"></button>
+    </div>
+    <button class="arrow" id="next" type="button" aria-label="השקף הבא" title="השקף הבא"><span dir="ltr" aria-hidden="true">←</span></button>
+  </nav>
+  <p class="status" id="status" role="status"></p>
+</div>
+<script>
+  'use strict';
+
+  const deck = document.querySelector('#deck');
+  const main = document.querySelector('main');
+  const slides = [...main.querySelectorAll('.slide')];
+  const dots = [...document.querySelectorAll('[data-go]')];
+  const previous = document.querySelector('#previous');
+  const next = document.querySelector('#next');
+  const fullscreen = document.querySelector('#fullscreen');
+  const status = document.querySelector('#status');
+  let current = 0;
+  let touchStart = null;
+
+  function showFromHash() {
+    const match = /^#([1-9][0-9]*)$/.exec(location.hash);
+    const requested = match ? Number(match[1]) : 1;
+    const page = requested <= slides.length ? requested : 1;
+    if (location.hash !== '#' + page) history.replaceState(null, '', '#' + page);
+    if (page === current) return;
+
+    if (current) slides[current - 1].querySelector('video')?.pause();
+    current = page;
+    deck.dataset.slide = page;
+    slides.forEach((slide, index) => { slide.hidden = index + 1 !== page; });
+    dots.forEach((dot, index) => {
+      if (index + 1 === page) dot.setAttribute('aria-current', 'step');
+      else dot.removeAttribute('aria-current');
+    });
+    previous.disabled = page === 1;
+    next.disabled = page === slides.length;
+    status.textContent = 'שקף ' + page + ' מתוך ' + slides.length + ', ' + slides[page - 1].dataset.title;
+    window.scrollTo(0, 0);
+  }
+
+  function goTo(page) {
+    if (page >= 1 && page <= slides.length && page !== current) {
+      history.pushState(null, '', '#' + page);
+      showFromHash();
+    }
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenEnabled) return;
+    const change = document.fullscreenElement ? document.exitFullscreen() : deck.requestFullscreen();
+    change.catch(() => {});
+  }
+
+  previous.addEventListener('click', () => goTo(current - 1));
+  next.addEventListener('click', () => goTo(current + 1));
+  dots.forEach(dot => dot.addEventListener('click', () => goTo(Number(dot.dataset.go))));
+  window.addEventListener('hashchange', showFromHash);
+  window.addEventListener('popstate', showFromHash);
+  if (document.fullscreenEnabled) fullscreen.hidden = false;
+  fullscreen.addEventListener('click', toggleFullscreen);
+  document.addEventListener('fullscreenchange', () => {
+    const label = document.fullscreenElement ? 'יציאה ממסך מלא' : 'מסך מלא';
+    fullscreen.setAttribute('aria-label', label);
+    fullscreen.title = label + ' (F)';
+  });
+
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.target.closest('video') || event.altKey || event.ctrlKey || event.metaKey) return;
+    const actions = {
+      ArrowLeft: () => goTo(current + 1),
+      ArrowRight: () => goTo(current - 1),
+      PageDown: () => goTo(current + 1),
+      PageUp: () => goTo(current - 1),
+      Home: () => goTo(1),
+      End: () => goTo(slides.length),
+      f: toggleFullscreen
+    };
+    const key = event.key === 'F' ? 'f' : event.key;
+    if (Object.hasOwn(actions, key)) {
+      event.preventDefault();
+      actions[key]();
+    }
+  });
+
+  main.addEventListener('touchstart', event => {
+    const touch = event.touches[0];
+    touchStart = event.touches.length === 1 && !event.target.closest('button, video')
+      ? { x: touch.clientX, y: touch.clientY } : null;
+  }, { passive: true });
+  main.addEventListener('touchcancel', () => { touchStart = null; });
+  main.addEventListener('touchend', event => {
+    if (!touchStart) return;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - touchStart.x;
+    const dy = touch.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > 1.5 * Math.abs(dy)) goTo(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  showFromHash();
+</script>
+</body>
+</html>
+
+
