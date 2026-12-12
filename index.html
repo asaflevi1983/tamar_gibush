@@ -30,14 +30,27 @@
       linear-gradient(132deg, #fff5e9, #fae1ec 66%, #faf0fb);
 
   }
+  .deck { position: relative; isolation: isolate; overflow: clip; }
   .deck:fullscreen { overflow: auto; }
+  .drift { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: -1; direction: ltr; }
+  .drift span {
+    position: absolute; left: var(--x); top: -7rem; font-size: var(--size);
+    opacity: .3; user-select: none;
+    animation: wander var(--speed) var(--wait) linear infinite;
+  }
+  .video-mode .drift span { opacity: .35; }
+  @keyframes wander {
+    0% { transform: translate3d(0, 0, 0) rotate(-15deg); }
+    50% { transform: translate3d(var(--sway), 56svh, 0) rotate(22deg); }
+    100% { transform: translate3d(0, calc(100svh + 12rem), 0) rotate(-18deg); }
+  }
   .deck[data-slide="2"], .deck[data-slide="3"] {
     background:
       radial-gradient(ellipse at 6% 0%, #fff0cf, transparent 55%),
       radial-gradient(ellipse at 100% 100%, #cfe9de, transparent 69%),
       linear-gradient(132deg, #fff2e4, #edf4e8);
   }
-  .deck[data-slide="4"], .deck[data-slide="5"], .deck[data-slide="6"] {
+  .deck.video-mode {
     background: radial-gradient(ellipse at 90% 0%, #62437b, transparent 67%), #342446;
     color: #fff9f2;
   }
@@ -119,14 +132,43 @@
   }
   .closing-title { font-size: clamp(42px, 6vw, 76px); font-weight: 700; line-height: 1.04; }
   .closing-note { margin-top: 21px; font-size: clamp(21px, 3vw, 33px); font-weight: bold; color: #87365f; }
+  .video-mode main { padding-top: clamp(18px, 2.4svh, 32px); padding-bottom: 5px; }
   .video-slide { text-align: center; }
-  .video-slide .heading { margin-bottom: clamp(13px, 2.7vh, 28px); }
+  .video-slide .heading { font-size: clamp(29px, 5.5svh, 53px); margin-bottom: clamp(10px, 1.9vh, 19px); }
+  .video-mode .controls { margin-top: 4px; }
+  .game { --berry: #8f3b71; width: min(100%, 540px); margin-inline: auto; text-align: center; }
+  .game .heading { margin-bottom: 12px; }
+  .game-intro { margin: 0 auto 12px; color: #563960; font-size: clamp(17px, 2.1vw, 22px); }
+  .game-bar { display: flex; gap: 12px 20px; flex-wrap: wrap; align-items: center; justify-content: center; margin-block: 14px; }
+  .game-bar p { font-size: clamp(16px, 2.45vw, 21px); font-variant-numeric: tabular-nums; }
+  .game-start { padding: 10px 20px; min-height: 43px; border: 0; border-radius: 999px; background: #6638a0; color: #fff; font-weight: 700; }
+  .game-start:hover:not(:disabled) { background: #512777; }
+  .game-start:disabled { opacity: .68; cursor: default; }
+  .game-board {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    max-width: min(100%, 340px); margin-inline: auto;
+  }
+  .game-cell {
+    display: grid; place-items: center; width: 100%; aspect-ratio: 1.15;
+    min-height: 44px; padding: 4px; border: 2px solid #fff;
+    background: #fffbf2ad; border-radius: 13px; box-shadow: 0 3px 11px #35244a13;
+    font-size: clamp(28px, 6vh, 52px); line-height: 1; touch-action: manipulation;
+  }
+  .game-cell:disabled { cursor: default; }
+  .game-cell:not(:disabled):hover { background: #fff; }
+  .game-cell.is-target { border-color: #cb80b0; background: #ffeaf4; }
+  .game-message { min-height: 2.65em; margin-top: 10px; color: var(--berry); font-weight: 700; line-height: 1.3; }
+  @media (max-height: 630px) {
+    .game-board { max-width: min(100%, 248px); }
+    .game-cell { aspect-ratio: 1.35; }
+    .game-header .heading { font-size: 39px; }
+  }
   .video-slide video {
     display: block;
     width: auto;
     aspect-ratio: 9 / 16;
-    height: min(60svh, 570px);
-    max-width: min(100%, 410px);
+    height: min(75svh, 840px);
+    max-width: min(100%, 550px);
     object-fit: contain;
     margin-inline: auto;
     border: 3px solid #fff9f2b0;
@@ -172,6 +214,7 @@
     background: transparent;
     border-radius: 20px;
   }
+  @media (max-width: 370px) { .dot { width: 20px; } .controls { gap: 6px; margin-inline: 7px; } .arrow { width: 38px; height: 38px; } }
   .dot::after { content: ""; width: 10px; height: 10px; border-radius: 20px; background: #c8b3e2; }
   .dot[aria-current="step"]::after { background: #ab3f78; width: 19px; }
   .fullscreen {
@@ -203,7 +246,9 @@
     .gallery figure:first-child img { aspect-ratio: 4 / 3; max-height: 30svh; object-position: center 40%; }
     .gallery figure:not(:first-child) img { aspect-ratio: 4 / 3; max-height: 22svh; }
     .cover-frame { width: min(87%, 325px, 42svh); }
-    .video-slide video { height: min(61svh, 570px); }
+    .video-slide video { height: min(73svh, 720px); }
+    .video-slide .heading { font-size: clamp(25px, 8.2vw, 38px); }
+    .video-mode main { padding-top: 43px; }
     .closing-note { margin-top: 12px; }
   }
   @media (max-height: 520px) and (min-width: 621px) {
@@ -213,7 +258,8 @@
     .cover-frame { width: min(100%, 45vh); }
     .heading { font-size: 42px; margin-bottom: 12px; }
     .gallery { max-width: 99vh; }
-    .video-slide video { height: 55svh; }
+    .video-slide video { height: 70svh; }
+    .video-slide .heading { font-size: 25px; margin-bottom: 6px; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -223,6 +269,16 @@
 <body>
 <div class="deck" id="deck" data-slide="1">
   <button class="fullscreen" id="fullscreen" type="button" aria-label="מסך מלא" title="מסך מלא (F)" hidden>⛶</button>
+  <div class="drift" aria-hidden="true">
+    <span style="--x:3%;--size:3.4rem;--speed:19s;--wait:-7s;--sway:7vw">🍦</span>
+    <span style="--x:14%;--size:1.6rem;--speed:15s;--wait:-12s;--sway:-6vw">🍨</span>
+    <span style="--x:26%;--size:2.1rem;--speed:26s;--wait:-18s;--sway:8vw">🍧</span>
+    <span style="--x:41%;--size:1.45rem;--speed:23s;--wait:-3s;--sway:-10vw">🍦</span>
+    <span style="--x:56%;--size:2.85rem;--speed:28s;--wait:-20s;--sway:10vw">🍨</span>
+    <span style="--x:72%;--size:1.7rem;--speed:20s;--wait:-5s;--sway:-8vw">🍧</span>
+    <span style="--x:84%;--size:2.85rem;--speed:24s;--wait:-15s;--sway:6vw">🍦</span>
+    <span style="--x:93%;--size:2.2rem;--speed:17s;--wait:-11s;--sway:-5vw">🍨</span>
+  </div>
   <main aria-label="מצגת מפגש הגלידה">
     <section class="slide split" data-title="נפגשים לגלידה" aria-labelledby="title-1">
       <figure class="hero-frame cover-frame"><img src="./assets/cover.jpg" alt="מיכאל, תמר והלל מול דלפק הגלידה, מבעד לחלון הגלידרייה"></figure>
@@ -250,22 +306,22 @@
     <section class="slide video-slide" data-title="טועמים בדלפק" aria-labelledby="title-4" hidden>
       <h2 class="heading" id="title-4">טועמים בדלפק</h2>
       <video controls playsinline preload="none" poster="./assets/poster-1.jpg" aria-labelledby="title-4">
-        <source src="./assets/clip-1.mp4" type="video/mp4">
-        <a href="./assets/clip-1.mp4">פתיחת הסרטון</a>
+        <source src="./assets/clip-1.mp4?v=classical" type="video/mp4">
+        <a href="./assets/clip-1.mp4?v=classical">פתיחת הסרטון</a>
       </video>
     </section>
     <section class="slide video-slide" data-title="עוד טעימה" aria-labelledby="title-5" hidden>
       <h2 class="heading" id="title-5">עוד טעימה</h2>
       <video controls playsinline preload="none" poster="./assets/poster-2.jpg" aria-labelledby="title-5">
-        <source src="./assets/clip-2.mp4" type="video/mp4">
-        <a href="./assets/clip-2.mp4">פתיחת הסרטון</a>
+        <source src="./assets/clip-2.mp4?v=classical" type="video/mp4">
+        <a href="./assets/clip-2.mp4?v=classical">פתיחת הסרטון</a>
       </video>
     </section>
     <section class="slide video-slide" data-title="גלידה מסביב לשולחן" aria-labelledby="title-6" hidden>
       <h2 class="heading" id="title-6">גלידה מסביב לשולחן</h2>
       <video controls playsinline preload="none" poster="./assets/poster-3.jpg" aria-labelledby="title-6">
-        <source src="./assets/clip-3.mp4" type="video/mp4">
-        <a href="./assets/clip-3.mp4">פתיחת הסרטון</a>
+        <source src="./assets/clip-3.mp4?v=classical" type="video/mp4">
+        <a href="./assets/clip-3.mp4?v=classical">פתיחת הסרטון</a>
       </video>
     </section>
     <section class="slide split" data-title="יושבים יחד בחוץ" aria-labelledby="title-7" hidden>
@@ -274,6 +330,19 @@
         <h2 class="closing-title" id="title-7">יושבים יחד בחוץ</h2>
         <p class="closing-note">נתראה בגלידה הבאה!</p>
       </div>
+    </section>
+    <section class="slide game" data-title="תפסו את הגלידות" aria-labelledby="title-8" hidden>
+      <header class="game-header">
+        <h2 class="heading" id="title-8">תפסו את הגלידות!</h2>
+        <p class="game-intro" id="game-intro">לחצו על כמה שיותר גלידות ב־20 שניות.</p>
+      </header>
+      <div class="game-bar">
+        <button class="game-start" id="game-start" type="button">מתחילים</button>
+        <p>ניקוד <strong id="game-score">0</strong></p>
+        <p>זמן <strong id="game-time">20</strong> שנ׳</p>
+      </div>
+      <div class="game-board" id="game-board" role="group" aria-label="לוח המשחק" aria-describedby="game-intro"></div>
+      <p class="game-message" id="game-message" role="status"></p>
     </section>
   </main>
   <nav class="controls" aria-label="ניווט בין השקפים">
@@ -286,6 +355,7 @@
       <button class="dot" type="button" data-go="5" aria-label="שקף 5, עוד טעימה"></button>
       <button class="dot" type="button" data-go="6" aria-label="שקף 6, גלידה מסביב לשולחן"></button>
       <button class="dot" type="button" data-go="7" aria-label="שקף 7, יושבים יחד בחוץ"></button>
+      <button class="dot" type="button" data-go="8" aria-label="שקף 8, תפסו את הגלידות"></button>
     </div>
     <button class="arrow" id="next" type="button" aria-label="השקף הבא" title="השקף הבא"><span dir="ltr" aria-hidden="true">←</span></button>
   </nav>
@@ -305,6 +375,83 @@
   let current = 0;
   let touchStart = null;
 
+  const board = document.querySelector('#game-board');
+  const gameStart = document.querySelector('#game-start');
+  const gameScore = document.querySelector('#game-score');
+  const gameTime = document.querySelector('#game-time');
+  const gameMessage = document.querySelector('#game-message');
+  const iceCream = [{ icon: '🍦', text: 'גביע גלידה' },
+    { icon: '🍨', text: 'כוס גלידה' }, { icon: '🍧', text: 'ברד' }];
+  const roundSeconds = 20;
+  let score = 0, target = -1, deadline = 0, nextMove = 0, timer = null;
+
+  const cells = Array.from({ length: 9 }, (_, index) => {
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'game-cell';
+    cell.disabled = true;
+    cell.setAttribute('aria-label', 'משבצת ' + (index + 1));
+    cell.addEventListener('click', () => {
+      if (timer === null || index !== target) return;
+      if (performance.now() >= deadline) return updateGame();
+      gameScore.textContent = String(++score);
+      placeIceCream();
+    });
+    board.append(cell);
+    return cell;
+  });
+
+  function clearIceCream() {
+    if (target < 0) return;
+    const cell = cells[target];
+    cell.textContent = '';
+    cell.classList.remove('is-target');
+    cell.setAttribute('aria-label', 'משבצת ' + (target + 1));
+  }
+
+  function placeIceCream() {
+    clearIceCream();
+    const choices = cells.map((_, i) => i).filter(i => i !== target);
+    target = choices[Math.floor(Math.random() * choices.length)];
+    const ice = iceCream[Math.floor(Math.random() * iceCream.length)];
+    const cell = cells[target];
+    cell.textContent = ice.icon;
+    cell.classList.add('is-target');
+    cell.setAttribute('aria-label', ice.text + ', משבצת ' + (target + 1));
+    nextMove = performance.now() + 1200;
+  }
+
+  function stopIceGame(completed) {
+    clearInterval(timer);
+    timer = null;
+    clearIceCream();
+    target = -1;
+    cells.forEach(cell => { cell.disabled = true; });
+    gameStart.disabled = false;
+    gameStart.textContent = 'שחקו שוב';
+    gameMessage.textContent = completed ? 'תפסתם ' + score + ' גלידות!' : 'אפשר להתחיל סיבוב חדש.';
+  }
+
+  function updateGame() {
+    const now = performance.now();
+    const remaining = Math.max(0, Math.ceil((deadline - now) / 1000));
+    gameTime.textContent = String(remaining);
+    if (remaining === 0) stopIceGame(true);
+    else if (now >= nextMove) placeIceCream();
+  }
+
+  gameStart.addEventListener('click', () => {
+    score = 0;
+    gameScore.textContent = '0';
+    gameTime.textContent = String(roundSeconds);
+    gameMessage.textContent = '';
+    gameStart.disabled = true;
+    cells.forEach(cell => { cell.disabled = false; });
+    deadline = performance.now() + roundSeconds * 1000;
+    placeIceCream();
+    timer = setInterval(updateGame, 100);
+  });
+
   function showFromHash() {
     const match = /^#([1-9][0-9]*)$/.exec(location.hash);
     const requested = match ? Number(match[1]) : 1;
@@ -313,6 +460,8 @@
     if (page === current) return;
 
     if (current) slides[current - 1].querySelector('video')?.pause();
+    if (timer !== null) stopIceGame(false);
+    deck.classList.toggle('video-mode', slides[page - 1].classList.contains('video-slide'));
     current = page;
     deck.dataset.slide = page;
     slides.forEach((slide, index) => { slide.hidden = index + 1 !== page; });
