@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חידון קופה ראשית — מי מכיר את שפע יששכר?</title>
+<meta name="description" content="חידון מצחיק וקל על קופה ראשית: מזהים דמויות, עונים על חידות וזוכים בתואר עובד החודש">
+<style>
+  :root{--red:#d8232a;--dark:#2b0d10;--cream:#fff6e9;--yellow:#ffc61a;--green:#1f9d55;--ink:#33141a;--muted:#7a5a60}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100dvh;font-family:"Heebo","Assistant","Segoe UI",system-ui,Arial,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(800px 420px at 90% -10%,rgba(255,198,26,.5),transparent 60%),
+      radial-gradient(700px 500px at 0% 110%,rgba(216,35,42,.28),transparent 60%),
+      linear-gradient(165deg,#fff9ef,#ffe9d6 60%,#ffdcc9);}
+  .wrap{width:min(860px,100%);margin:0 auto;padding:22px 16px 48px}
+  header{text-align:center}
+  .logo{width:min(430px,86vw);border-radius:16px;transform:rotate(-1.5deg);box-shadow:0 20px 50px rgba(90,20,20,.35)}
+  h1{font-size:clamp(2.2rem,7vw,4rem);margin:.35em 0 .1em;font-weight:900;color:var(--red);
+     text-shadow:0 3px 0 #fff,0 8px 24px rgba(216,35,42,.25)}
+  .sub{font-size:clamp(1.05rem,2.6vw,1.35rem);color:var(--muted);margin:0 auto 8px;max-width:640px;line-height:1.6}
+  .card{background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:26px;padding:clamp(18px,4vw,34px);
+    box-shadow:0 28px 70px rgba(120,40,30,.25);margin-top:22px}
+  .hero{width:100%;max-height:46dvh;object-fit:cover;border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.25)}
+  .btn{appearance:none;border:0;cursor:pointer;border-radius:999px;padding:15px 32px;font:inherit;font-weight:900;
+    font-size:1.15rem;color:#fff;background:linear-gradient(180deg,#ef3b42,var(--red));
+    box-shadow:0 12px 30px rgba(216,35,42,.4);transition:transform .18s}
+  .btn:hover{transform:translateY(-2px) scale(1.02)}
+  .btn.ghost{background:#fff;color:var(--red);border:2px solid var(--red);box-shadow:none}
+  .center{text-align:center}
+  #progressWrap{height:14px;background:#f3ddd2;border-radius:999px;overflow:hidden;margin-bottom:8px}
+  #progress{height:100%;width:0;background:repeating-linear-gradient(90deg,var(--red) 0 14px,#fff 14px 18px,var(--dark) 18px 26px,#fff 26px 30px);transition:width .4s}
+  .meta{display:flex;justify-content:space-between;font-weight:800;color:var(--muted);margin-bottom:14px}
+  .qimg{width:100%;max-height:42dvh;object-fit:cover;object-position:center 22%;border-radius:18px;
+    box-shadow:0 16px 40px rgba(0,0,0,.25);background:#eee}
+  .qimg.tall{object-fit:contain;background:#fff3e4}
+  h2{font-size:clamp(1.5rem,4.6vw,2.3rem);line-height:1.3;margin:18px 0 6px;font-weight:900}
+  .riddle{background:#fff3cf;border:2px dashed #e0a800;border-radius:16px;padding:14px 18px;font-size:1.12rem;line-height:1.65;margin:12px 0}
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+  .ans{appearance:none;cursor:pointer;font:inherit;font-weight:800;font-size:1.08rem;text-align:right;
+    padding:16px 18px;border-radius:16px;border:2px solid #f0cfc0;background:#fffdf8;color:var(--ink);
+    box-shadow:0 6px 18px rgba(120,40,30,.12);transition:transform .15s,border-color .15s,background .15s}
+  .ans:hover:not(:disabled){transform:translateY(-2px);border-color:var(--yellow)}
+  .ans:disabled{cursor:default;opacity:.92}
+  .ans.good{background:#e2f7e9;border-color:var(--green);color:#0d5c2e}
+  .ans.bad{background:#ffe3e3;border-color:var(--red);color:#8f1218}
+  #explain{display:none;margin-top:18px;background:#fff8ec;border-radius:16px;padding:16px 18px;line-height:1.65;font-size:1.05rem}
+  #explain.show{display:block}
+  #nextBtn{display:none;margin-top:18px}
+  .receipt{background:#fff;border-radius:6px;padding:26px 22px;max-width:460px;margin:18px auto;
+    font-family:"Courier New",monospace;box-shadow:0 18px 44px rgba(0,0,0,.18);text-align:center;
+    -webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,
+      radial-gradient(circle at 8px 100%,transparent 7px,#000 7.5px) bottom/16px 10px repeat-x;
+            mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,
+      radial-gradient(circle at 8px 100%,transparent 7px,#000 7.5px) bottom/16px 10px repeat-x}
+  .receipt .big{font-size:2.6rem;font-weight:900}
+  .barcode{height:54px;margin:14px auto 6px;max-width:300px;
+    background:repeating-linear-gradient(90deg,#111 0 3px,#fff 3px 6px,#111 6px 12px,#fff 12px 15px,#111 15px 17px,#fff 17px 22px,#111 22px 30px,#fff 30px 33px)}
+  .hidden{display:none!important}
+  footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:26px;line-height:1.7}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+  @media (max-width:640px){.answers{grid-template-columns:1fr}.qimg{max-height:36dvh}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <img class="logo" src="assets/kupa-logo.jpg" alt="לוגו קופה ראשית">
+    <h1>🛒 חידון קופה ראשית</h1>
+    <p class="sub">12 שאלות קלות ומצחיקות על החבורה של שפע יששכר.<br>
+    מזהים דמויות, פותרים חידות — ומגלים מי עובד החודש האמיתי!</p>
+  </header>
+
+  <!-- start -->
+  <section class="card center" id="startCard">
+    <img class="hero" src="assets/cast.jpg" alt="כל כוכבי קופה ראשית מחובקים בסופר">
+    <h2>מוכנים? הקופה נפתחת!</h2>
+    <p class="sub">בכל שאלה בוחרים תשובה אחת. טעיתם? לא נורא — כוכבה לא תכעס. כמעט.</p>
+    <p><button class="btn" id="startBtn">▶ מתחילים את החידון</button></p>
+  </section>
+
+  <!-- quiz -->
+  <section class="card hidden" id="quizCard" aria-live="polite">
+    <div id="progressWrap"><div id="progress"></div></div>
+    <div class="meta"><span id="qCount"></span><span id="scoreNow"></span></div>
+    <img class="qimg" id="qImg" alt="">
+    <h2 id="qText"></h2>
+    <div class="riddle hidden" id="qRiddle"></div>
+    <div class="answers" id="answers"></div>
+    <div id="explain"></div>
+    <div class="center"><button class="btn" id="nextBtn">השאלה הבאה ←</button></div>
+  </section>
+
+  <!-- finale -->
+  <section class="card center hidden" id="endCard">
+    <h2 id="endTitle"></h2>
+    <div class="receipt">
+      <div>*** שפע יששכר ***</div>
+      <div>קבלה על חידון</div>
+      <div class="big" id="finalScore"></div>
+      <div id="finalText"></div>
+      <div class="barcode"></div>
+      <div>תודה שקניתם אצלנו!</div>
+    </div>
+    <p>
+      <button class="btn" id="againBtn">↺ עוד סיבוב בסופר</button>
+      <button class="btn ghost" id="shareBtn">💬 שתפו בוואטסאפ</button>
+    </p>
+    <p class="sub">רוצים עוד? חזרו ל<a href="../birthday/">מצגת יום ההולדת של תמר לוי</a> 🎂</p>
+  </section>
+
+  <footer>חידון מעריצים לא רשמי, נוצר באהבה לתמר לוי 💛<br>
+  התמונות באדיבות כאן 11 ומקורותיהן; קופה ראשית © כאן — תאגיד השידור הישראלי</footer>
+</div>
+
+<script>
+const QUESTIONS=[
+ {img:"assets/cast.jpg",alt:"החבורה של קופה ראשית בסופר",
+  q:"איפה מתרחשת הסדרה?",
+  a:["בסניף יבנה של רשת שפע יששכר","במכולת קטנה בשכונה","בשוק הכרמל","בקניון ענק"],
+  ok:0,why:"נכון! כל הבלגן קורה בסניף יבנה של הרשת הבדיונית שפע יששכר. 🛒"},
+ {img:"assets/kochava.jpg",alt:"קופאית בלונדינית בחולצה אדומה",
+  q:"מי הקופאית שבתמונה?",
+  a:["שירה שטיינבוך","כוכבה שביט","אסתי צגאי","שוני וייס"],
+  ok:1,why:"כוכבה שביט, בגילומה של קרן מור — הקופאית הכי צינית ומצחיקה בסופר. ⭐"},
+ {img:"assets/shira.jpg",alt:"מנהלת הסניף מחייכת",tall:true,
+  q:"חידה: אני המנהלת, אני נחמדה מדי, והעובדים שלי מנצלים את זה. מי אני?",
+  a:["כוכבה שביט","אסתי צגאי","שירה שטיינבוך","אמא של אמנון"],
+  ok:2,why:"שירה שטיינבוך (נועה קולר), מנהלת הסניף הטובה והתמימה. 🌸"},
+ {img:"assets/ramzi.jpg",alt:"עובד מחזיק שלטים: שילמת, שברת",
+  q:"מי העובד הכי מסור בסופר, שמחזיק את השלטים?",
+  a:["ניסים שמעוני","אנטולי קירילנקו","אמנון טיטינסקי","ראמזי עבד ראמזי"],
+  ok:3,why:"ראמזי עבד ראמזי (אמיר שורוש) — העובד הכללי הבכיר, שמאוהב בעבודה שלו. ❤️"},
+ {img:"assets/amnon.jpg",alt:"לקוח מבוגר עם משקפיים בסופר",
+  q:"מי הלקוח הקמצן שמתווכח על כל שקל?",
+  a:["אמנון טיטינסקי","ראמזי עבד ראמזי","ניסים שמעוני","המנכ\"ל"],
+  ok:0,why:"אמנון טיטינסקי (דב נבון) — פרופסור להיסטוריה, גר אצל אמא, ורב עם כוכבה בלי הפסקה. 🤓"},
+ {img:"assets/butchers.jpg",alt:"שני עובדים צוחקים יחד",
+  q:"ניסים ואנטולי עובדים יחד באיזו מחלקה?",
+  a:["במאפייה","בקצבייה","במחלקת הירקות","בקופות"],
+  ok:1,why:"בקצבייה! ניסים שמעוני ואנטולי קירילנקו הם צמד הקצבים הכי מצחיק בארץ. 🥩"},
+ {img:"assets/esti.jpg",alt:"קופאית עם צמות מחייכת",tall:true,
+  q:"מי הקופאית שעובדת לצד כוכבה?",
+  a:["שירה שטיינבוך","שוני וייס","אסתי צגאי","כוכבה שביט"],
+  ok:2,why:"אסתי צגאי (אביבה נגוסה) — הקופאית הראשית והחברה הטובה של כוכבה. 💪"},
+ {img:"assets/kupa-logo.jpg",alt:"לוגו הברקוד של קופה ראשית",
+  q:"חידה: מה שם הרשת שבה עובדת כל החבורה?",
+  a:["שופרסל","רמי לוי","ויקטורי","שפע יששכר"],
+  ok:3,why:"שפע יששכר! רשת בדיונית שהומצאה במיוחד לסדרה. 🏷️"},
+ {img:"assets/cast.jpg",alt:"החבורה מחובקת",
+  q:"באיזה ערוץ משודרת הסדרה?",
+  a:["כאן 11","ערוץ הילדים","ספורט 5","ערוץ הקניות"],
+  ok:0,why:"כאן 11! הסדרה התחילה בטלוויזיה החינוכית ועברה לכאן 11. 📺"},
+ {img:"assets/kochava.jpg",alt:"כוכבה בקופה",
+  q:"מי השחקנית שמשחקת את כוכבה?",
+  a:["נועה קולר","קרן מור","אביבה נגוסה","דורית לב-ארי"],
+  ok:1,why:"קרן מור האגדית. ידעתם? בהתחלה חשבו ללהק לתפקיד כוכבה את אילן פלד! 😲"},
+ {img:"assets/kupa-cast.jpg",alt:"פוסטר הסרט קופה ראשית",tall:true,
+  q:"מה קרה לחבורה בסרט הקולנוע של קופה ראשית?",
+  a:["הם פתחו סופר חדש בחו\"ל","הם יצאו להרפתקה פרועה מחוץ לסופר","הם סגרו את הסניף","הם הפכו ללהקת רוק"],
+  ok:1,why:"החבורה יצאה מגבולות הסופר להרפתקה של ממש, עם חטיפה, משטרה והמון צחוק. 🎬"},
+ {img:"assets/kupa-rashit.jpg",alt:"תמר לוי בפוסטר קופה ראשית",tall:true,
+  q:"שאלת בונוס: מי הכוכבת החדשה שמחכה בקופה מספר 3?",
+  a:["כוכבה שביט","שירה שטיינבוך","תמר לוי","אסתי צגאי"],
+  ok:2,why:"תמר לוי, כמובן! יום הולדת שמח לכוכבת העולה של שפע יששכר 🎂⭐"}
+];
+
+let idx=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+const startCard=$("startCard"),quizCard=$("quizCard"),endCard=$("endCard");
+
+function beep(good){
+  try{
+    const ctx=beep.ctx||(beep.ctx=new (window.AudioContext||window.webkitAudioContext)());
+    const notes=good?[660,880,1320]:[220,180];
+    notes.forEach((f,i)=>{
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.frequency.value=f;o.type="sine";
+      g.gain.setValueAtTime(.12,ctx.currentTime+i*.12);
+      g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.12+.18);
+      o.connect(g).connect(ctx.destination);
+      o.start(ctx.currentTime+i*.12);o.stop(ctx.currentTime+i*.12+.2);
+    });
+  }catch(e){}
+}
+
+function show(){
+  answered=false;
+  const item=QUESTIONS[idx];
+  $("progress").style.width=(idx/QUESTIONS.length*100)+"%";
+  $("qCount").textContent="שאלה "+(idx+1)+" מתוך "+QUESTIONS.length;
+  $("scoreNow").textContent="⭐ "+score+" נקודות";
+  const img=$("qImg");img.src=item.img;img.alt=item.alt;
+  img.className="qimg"+(item.tall?" tall":"");
+  $("qText").textContent=item.q;
+  $("explain").className="";$("explain").textContent="";
+  $("nextBtn").style.display="none";
+  const box=$("answers");box.innerHTML="";
+  item.a.forEach((text,i)=>{
+    const b=document.createElement("button");
+    b.className="ans";b.textContent=text;
+    b.onclick=()=>answer(i,b);
+    box.appendChild(b);
+  });
+  quizCard.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function answer(i,btn){
+  if(answered)return;answered=true;
+  const item=QUESTIONS[idx],good=i===item.ok;
+  if(good)score++;
+  [...$("answers").children].forEach((b,j)=>{
+    b.disabled=true;
+    if(j===item.ok)b.classList.add("good");
+    else if(j===i)b.classList.add("bad");
+  });
+  const ex=$("explain");
+  ex.textContent=(good?"✅ נכון! ":"❌ לא בדיוק. ")+item.why;
+  ex.className="show";
+  $("scoreNow").textContent="⭐ "+score+" נקודות";
+  $("progress").style.width=((idx+1)/QUESTIONS.length*100)+"%";
+  beep(good);
+  $("nextBtn").textContent=idx===QUESTIONS.length-1?"לקבלה הסופית 🧾":"השאלה הבאה ←";
+  $("nextBtn").style.display="inline-block";
+}
+
+function finale(){
+  quizCard.classList.add("hidden");endCard.classList.remove("hidden");
+  $("finalScore").textContent=score+" / "+QUESTIONS.length;
+  let title,text;
+  if(score===QUESTIONS.length){title="🏆 עובד החודש של שפע יששכר!";text="מושלם! ראמזי בעצמו מקנא בכם."}
+  else if(score>=9){title="⭐ כוכבי קופה ראשית!";text="אתם מכירים את הסופר כמעט כמו כוכבה."}
+  else if(score>=6){title="🛒 לקוחות קבועים ומכובדים";text="יפה מאוד! עוד כמה פרקים ותהיו מומחים."}
+  else{title="🧺 הגיע הזמן לצפות שוב!";text="לא נורא — שירה סולחת, וכוכבה רק קצת צוחקת."}
+  $("endTitle").textContent=title;
+  $("finalText").textContent=text;
+  confetti();
+  endCard.scrollIntoView({behavior:"smooth"});
+}
+
+function confetti(){
+  const c=$("confetti"),x=c.getContext("2d");
+  c.width=innerWidth;c.height=innerHeight;
+  const colors=["#d8232a","#ffc61a","#1f9d55","#ff5d8f","#4dd0e1"];
+  const parts=Array.from({length:160},()=>({
+    x:Math.random()*c.width,y:-20-Math.random()*c.height*.4,
+    w:6+Math.random()*7,h:9+Math.random()*9,
+    vy:2.4+Math.random()*3.4,vx:-1.6+Math.random()*3.2,
+    r:Math.random()*Math.PI,vr:-.12+Math.random()*.24,
+    col:colors[Math.floor(Math.random()*colors.length)]
+  }));
+  const t0=performance.now();
+  (function frame(t){
+    x.clearRect(0,0,c.width,c.height);
+    parts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      x.save();x.translate(p.x,p.y);x.rotate(p.r);
+      x.fillStyle=p.col;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();
+    });
+    if(t-t0<3600)requestAnimationFrame(frame);
+    else x.clearRect(0,0,c.width,c.height);
+  })(t0);
+}
+
+$("startBtn").onclick=()=>{
+  startCard.classList.add("hidden");quizCard.classList.remove("hidden");
+  idx=0;score=0;show();
+};
+$("nextBtn").onclick=()=>{idx++;idx<QUESTIONS.length?show():finale();};
+$("againBtn").onclick=()=>{
+  endCard.classList.add("hidden");quizCard.classList.remove("hidden");
+  idx=0;score=0;show();
+};
+$("shareBtn").onclick=()=>{
+  const text="עשיתי את חידון קופה ראשית וקיבלתי "+score+" מתוך "+QUESTIONS.length+"! 🛒⭐ נסו גם: "+location.href;
+  open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+};
+</script>
+</body>
+</html>
