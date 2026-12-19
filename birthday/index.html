@@ -89,6 +89,13 @@
     border:1px solid rgba(255,255,255,.3); box-shadow:0 30px 90px rgba(0,0,0,.65), 0 0 70px rgba(255,93,143,.25)}
   .video-wrap{display:grid; grid-template-columns:1fr auto; gap:clamp(20px,5vw,56px); align-items:center; text-align:right}
 
+  .hamama-logo{width:min(185px,44vw); aspect-ratio:1; border-radius:50%; display:block; margin:0 auto 14px;
+    box-shadow:0 18px 50px rgba(0,0,0,.55), 0 0 0 4px rgba(255,255,255,.85), 0 0 55px rgba(80,180,255,.45)}
+  .kupa-logo{width:min(350px,72vw); display:block; margin-top:22px; border-radius:14px; transform:rotate(-1.5deg);
+    box-shadow:0 18px 44px rgba(0,0,0,.55)}
+  .cast-poster{width:min(215px,52vw); display:block; margin-top:20px; border-radius:14px; transform:rotate(-2deg);
+    border:1px solid rgba(255,255,255,.3); box-shadow:0 22px 55px rgba(0,0,0,.6)}
+  @media (max-width:820px){ .kupa-logo,.cast-poster{margin-inline:auto} }
   .credits{font-size:clamp(1rem,2.2vw,1.3rem); line-height:2; color:var(--muted)}
   .credits b{color:var(--ink)}
   .heart{font-size:2.6rem; animation:beat 1.2s ease-in-out infinite; display:inline-block}
@@ -243,6 +250,7 @@
         <p class="lead">ובקופה מספר 3 מחכה הכוכבת החדשה של שפע יששכר.
         הפעם זה באמת <b>גדול עליהם</b> — כי תמר נכנסה לתפקיד.</p>
         <span class="trait">🛒 הכוח שלך: כריזמה של כוכבת</span>
+        <img class="kupa-logo" src="assets/kupa-logo.jpg" alt="לוגו קופה ראשית">
       </div>
       <img class="poster" src="assets/kupa-rashit.jpg" alt="פוסטר תמר בקופה ראשית">
     </div>
@@ -252,8 +260,9 @@
   <section class="slide">
     <div class="inner">
       <div class="card">
+        <img class="hamama-logo" src="assets/hamama-logo.png" alt="לוגו החממה לכשרונות צעירים">
         <div class="kicker">מאחורי הקלעים</div>
-        <h2>🌱 החממה לכשרונות צעירים</h2>
+        <h2>החממה לכשרונות צעירים</h2>
         <p class="lead">כי כישרון הוא רק ההתחלה. בחממה תמר לומדת, מתנסה, מעזה וגדלה —
         <b>שחקנית, אמנית ואדם</b>, צעד אחר צעד, סצנה אחר סצנה.</p>
         <div class="chips">
@@ -293,6 +302,7 @@
         <p class="lead">הם שמעו שיש יום הולדת לכוכבת העולה של קופה 3,
         אז הם עצרו הכול כדי לברך אותך אישית.</p>
         <p class="hint">לחצי על ▶ בסרטון — כדאי עם קול 🔊</p>
+        <img class="cast-poster" src="assets/kupa-cast.jpg" alt="פוסטר הסרט קופה ראשית עם כוכבי הסדרה">
       </div>
       <video controls playsinline preload="metadata" poster="assets/video-poster.jpg">
         <source src="assets/birthday-blessings.mp4" type="video/mp4">
