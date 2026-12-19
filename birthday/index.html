@@ -104,7 +104,7 @@
   nav{position:fixed; z-index:70; left:0; right:0; bottom:0; padding:16px clamp(14px,4vw,36px) calc(16px + env(safe-area-inset-bottom));
     display:flex; align-items:center; justify-content:space-between; gap:14px;
     background:linear-gradient(180deg,transparent,rgba(5,2,12,.72) 35%)}
-  .navbtn{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);cursor:pointer;font-size:1.45rem;
+  .navbtn{direction:ltr;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);cursor:pointer;font-size:1.45rem;
     color:var(--ink); background:rgba(255,255,255,.09); backdrop-filter:blur(8px); transition:transform .2s, background .2s}
   .navbtn:hover{transform:scale(1.07); background:rgba(255,255,255,.17)}
   .navbtn:disabled{opacity:.3; cursor:default; transform:none}
@@ -336,10 +336,10 @@
 </main>
 
 <nav aria-label="ניווט במצגת">
-  <button class="navbtn" id="prevBtn" aria-label="השקופית הקודמת">›</button>
+  <button class="navbtn" id="prevBtn" aria-label="השקופית הקודמת">→</button>
   <div id="dots" aria-label="בחירת שקופית"></div>
   <div id="counter">1 / 11</div>
-  <button class="navbtn" id="nextBtn" aria-label="השקופית הבאה">‹</button>
+  <button class="navbtn" id="nextBtn" aria-label="השקופית הבאה">←</button>
 </nav>
 
 <script>
